@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemMonitor.App.ViewModels"
+             x:Class="SystemMonitor.App.Views.BatteryView"
+             x:DataType="vm:MainViewModel">
+
+  <Panel VerticalAlignment="Top">
+
+    <!-- Батареї немає (настільний ПК) -->
+    <Border Classes="card" IsVisible="{Binding !Sensors.HasBattery}">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="caption" Text="БАТАРЕЯ"/>
+        <TextBlock Classes="cell" FontSize="16" Text="Батарею не виявлено"/>
+        <TextBlock Classes="subtitle" TextWrapping="Wrap"
+                   Text="Ймовірно, це настільний комп'ютер або система не надає даних про живлення."/>
+      </StackPanel>
+    </Border>
+
+    <!-- Батарея є -->
+    <Border Classes="card" IsVisible="{Binding Sensors.HasBattery}">
+      <StackPanel Spacing="22">
+
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="36">
+          <StackPanel Grid.Column="0" Spacing="4">
+            <TextBlock Classes="caption" Text="БАТАРЕЯ · ЗАРЯД"/>
+            <TextBlock Classes="value" Text="{Binding Sensors.BatteryPercentText}"/>
+          </StackPanel>
+
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="10">
+            <ProgressBar Classes="space" Minimum="0" Maximum="100" Value="{Binding Sensors.BatteryPercent}"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Grid.Column="0" Classes="cell" Text="{Binding Sensors.BatteryStateText}"/>
+              <TextBlock Grid.Column="1" Classes="cellMuted" Text="{Binding Sensors.BatteryTimeText}"/>
+            </Grid>
+          </StackPanel>
+        </Grid>
+
+        <Border Height="1" Background="#1F2B2A33"/>
+
+        <UniformGrid Columns="4">
+          <StackPanel Spacing="2">
+            <TextBlock Classes="statLabel" Text="ЦИКЛІВ ЗАРЯДУ"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.BatteryCycles}"/>
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="statLabel" Text="ЗДОРОВ'Я"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.BatteryHealthText}"/>
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="statLabel" Text="ТЕМПЕРАТУРА"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.BatteryTempText}"/>
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="statLabel" Text="НАПРУГА"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.BatteryVoltageText}"/>
+          </StackPanel>
+        </UniformGrid>
+
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Grid.Column="0" Classes="statLabel" Text="МАКСИМАЛЬНА ЄМНІСТЬ ВІДНОСНО ПАСПОРТНОЇ"/>
+            <TextBlock Grid.Column="1" Classes="cellMuted" Text="{Binding Sensors.BatteryCapacityText}"/>
+          </Grid>
+          <ProgressBar Classes="space" Minimum="0" Maximum="100" Value="{Binding Sensors.BatteryHealthPercent}"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>

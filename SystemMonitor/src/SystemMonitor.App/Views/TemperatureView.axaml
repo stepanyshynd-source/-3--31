@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemMonitor.App.ViewModels"
+             xmlns:controls="using:SystemMonitor.App.Controls"
+             x:Class="SystemMonitor.App.Views.TemperatureView"
+             x:DataType="vm:MainViewModel">
+
+  <Grid ColumnDefinitions="*,*" ColumnSpacing="20" VerticalAlignment="Top">
+
+    <!-- Температура CPU -->
+    <Border Grid.Column="0" Classes="card">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+        <TextBlock Grid.Row="0" Classes="caption" Text="ТЕМПЕРАТУРА · ПРОЦЕСОР"/>
+        <TextBlock Grid.Row="1" Classes="value" Text="{Binding Sensors.CpuTempText}"/>
+
+        <controls:SparklineChart Grid.Row="2" Height="140" Margin="0,12,0,0"
+                                 Values="{Binding Sensors.CpuTempHistory}"
+                                 Stroke="#D98F6B" Maximum="100" Capacity="60"/>
+
+        <Border Grid.Row="3" Height="1" Background="#1F2B2A33" Margin="0,16,0,14"/>
+
+        <Grid Grid.Row="4" ColumnDefinitions="*,*,*,Auto" ColumnSpacing="10">
+          <StackPanel Grid.Column="0" Spacing="2">
+            <TextBlock Classes="statLabel" Text="МІН"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.TempMin}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBlock Classes="statLabel" Text="СЕРЕДНЄ"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.TempAvg}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="2">
+            <TextBlock Classes="statLabel" Text="МАКС"/>
+            <TextBlock Classes="statValue" Text="{Binding Sensors.TempMax}"/>
+          </StackPanel>
+          <Border Grid.Column="3" Classes="chip">
+            <TextBlock Text="{Binding Sensors.CpuTempStatus}"/>
+          </Border>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- Усі датчики -->
+    <Border Grid.Column="1" Classes="card">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="caption" Text="ДАТЧИКИ"/>
+
+        <ScrollViewer MaxHeight="330" IsVisible="{Binding Sensors.HasSensors}">
+          <ItemsControl ItemsSource="{Binding Sensors.SensorRows}" Margin="0,0,8,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SensorRow">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Grid.Column="0" Classes="cellMuted" Text="{Binding Name}"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Grid.Column="1" Classes="cell" Text="{Binding Value}"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Classes="subtitle" TextWrapping="Wrap"
+                   Text="{Binding Sensors.TempNote}" IsVisible="{Binding Sensors.HasTempNote}"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

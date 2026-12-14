@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemMonitor.App.ViewModels"
+             x:Class="SystemMonitor.App.Views.ProcessesView"
+             x:DataType="vm:MainViewModel">
+
+  <Border Classes="card">
+    <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="10">
+
+      <!-- Пошук і лічильник -->
+      <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBox Grid.Column="0" HorizontalAlignment="Left" MinWidth="320"
+                 CornerRadius="10" Padding="12,9"
+                 PlaceholderText="Пошук за назвою або PID…"
+                 Text="{Binding Processes.SearchText}"/>
+        <Border Grid.Column="1" Classes="chip">
+          <TextBlock Text="{Binding Processes.CountText}"/>
+        </Border>
+      </Grid>
+
+      <!-- Заголовки (клік = сортування) -->
+      <Grid Grid.Row="1" ColumnDefinitions="*,90,100,120" Margin="12,6,20,0">
+        <Button Grid.Column="0" Classes="th" HorizontalContentAlignment="Left"
+                Content="{Binding Processes.NameHeader}"
+                Command="{Binding Processes.SortCommand}" CommandParameter="Name"/>
+        <Button Grid.Column="1" Classes="th" HorizontalContentAlignment="Right"
+                Content="{Binding Processes.PidHeader}"
+                Command="{Binding Processes.SortCommand}" CommandParameter="Pid"/>
+        <Button Grid.Column="2" Classes="th" HorizontalContentAlignment="Right"
+                Content="{Binding Processes.CpuHeader}"
+                Command="{Binding Processes.SortCommand}" CommandParameter="Cpu"/>
+        <Button Grid.Column="3" Classes="th" HorizontalContentAlignment="Right"
+                Content="{Binding Processes.MemoryHeader}"
+                Command="{Binding Processes.SortCommand}" CommandParameter="Memory"/>
+      </Grid>
+
+      <Border Grid.Row="2" Height="1" Background="#1F2B2A33"/>
+
+      <!-- Список -->
+      <ScrollViewer Grid.Row="3">
+        <Panel>
+          <ItemsControl ItemsSource="{Binding Processes.Rows}" Margin="0,0,8,0">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ProcessRow">
+                <Border Classes="row">
+                  <Grid ColumnDefinitions="*,90,100,120">
+                    <TextBlock Grid.Column="0" Classes="cell" Text="{Binding Name}"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Grid.Column="1" Classes="cellMuted" Text="{Binding Pid}"
+                               HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="2" Classes="cell" Text="{Binding Cpu}"
+                               HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="3" Classes="cell" Text="{Binding Memory}"
+                               HorizontalAlignment="Right"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <TextBlock Classes="subtitle" Text="{Binding Processes.EmptyText}"
+                     IsVisible="{Binding !Processes.HasRows}"
+                     HorizontalAlignment="Center" Margin="0,40,0,0"/>
+        </Panel>
+      </ScrollViewer>
+    </Grid>
+  </Border>
+</UserControl>

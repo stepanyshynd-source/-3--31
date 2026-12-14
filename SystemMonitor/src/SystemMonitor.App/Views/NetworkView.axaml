@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemMonitor.App.ViewModels"
+             xmlns:controls="using:SystemMonitor.App.Controls"
+             x:Class="SystemMonitor.App.Views.NetworkView"
+             x:DataType="vm:MainViewModel">
+
+  <Grid ColumnDefinitions="*,*" ColumnSpacing="20" VerticalAlignment="Top">
+
+    <!-- Отримання -->
+    <Border Grid.Column="0" Classes="card">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+        <TextBlock Grid.Row="0" Classes="caption" Text="ОТРИМАННЯ ↓"/>
+        <TextBlock Grid.Row="1" Classes="value" FontSize="36" Text="{Binding NetRecvText}"/>
+        <controls:SparklineChart Grid.Row="2" Height="140" Margin="0,12,0,0"
+                                 Values="{Binding NetRecvHistory}"
+                                 Stroke="#7C93B8" Maximum="{Binding NetChartMax}" Capacity="60"/>
+        <Border Grid.Row="3" Height="1" Background="#1F2B2A33" Margin="0,16,0,14"/>
+        <Grid Grid.Row="4" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+          <StackPanel Grid.Column="0" Spacing="2">
+            <TextBlock Classes="statLabel" Text="ПІК"/>
+            <TextBlock Classes="statValue" Text="{Binding NetRecvPeak}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBlock Classes="statLabel" Text="СЕРЕДНЄ"/>
+            <TextBlock Classes="statValue" Text="{Binding NetRecvAvg}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="2">
+            <TextBlock Classes="statLabel" Text="ЗА СЕАНС"/>
+            <TextBlock Classes="statValue" Text="{Binding NetRecvSession}"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <!-- Надсилання -->
+    <Border Grid.Column="1" Classes="card">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="4">
+        <TextBlock Grid.Row="0" Classes="caption" Text="НАДСИЛАННЯ ↑"/>
+        <TextBlock Grid.Row="1" Classes="value" FontSize="36" Text="{Binding NetSentText}"/>
+        <controls:SparklineChart Grid.Row="2" Height="140" Margin="0,12,0,0"
+                                 Values="{Binding NetSentHistory}"
+                                 Stroke="#B88A9A" Maximum="{Binding NetChartMax}" Capacity="60"/>
+        <Border Grid.Row="3" Height="1" Background="#1F2B2A33" Margin="0,16,0,14"/>
+        <Grid Grid.Row="4" ColumnDefinitions="*,*,*" ColumnSpacing="10">
+          <StackPanel Grid.Column="0" Spacing="2">
+            <TextBlock Classes="statLabel" Text="ПІК"/>
+            <TextBlock Classes="statValue" Text="{Binding NetSentPeak}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2">
+            <TextBlock Classes="statLabel" Text="СЕРЕДНЄ"/>
+            <TextBlock Classes="statValue" Text="{Binding NetSentAvg}"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Spacing="2">
+            <TextBlock Classes="statLabel" Text="ЗА СЕАНС"/>
+            <TextBlock Classes="statValue" Text="{Binding NetSentSession}"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

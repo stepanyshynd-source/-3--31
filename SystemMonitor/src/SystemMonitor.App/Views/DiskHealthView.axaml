@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemMonitor.App.ViewModels"
+             x:Class="SystemMonitor.App.Views.DiskHealthView"
+             x:DataType="vm:MainViewModel">
+
+  <Grid RowDefinitions="Auto,*" RowSpacing="14">
+
+    <!-- Панель: оновити + статус -->
+    <Grid Grid.Row="0" ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Button Grid.Column="0" Classes="btn" Content="Оновити" Command="{Binding DiskHealth.ReloadCommand}"/>
+      <TextBlock Grid.Column="1" Classes="subtitle" VerticalAlignment="Center" TextWrapping="Wrap"
+                 Text="{Binding DiskHealth.StatusText}"/>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <ItemsControl ItemsSource="{Binding DiskHealth.Disks}" Margin="0,0,8,0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:DiskCard">
+            <Border Classes="card" Margin="0,0,0,16">
+              <StackPanel Spacing="14">
+
+                <!-- Заголовок: модель, температура, статус -->
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                  <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Classes="cell" FontSize="17" FontWeight="SemiBold" Text="{Binding Title}"/>
+                    <TextBlock Classes="subtitle" Text="{Binding Subtitle}"/>
+                  </StackPanel>
+
+                  <Border Grid.Column="1" Classes="chip" IsVisible="{Binding HasTemperature}">
+                    <TextBlock Text="{Binding TemperatureText}"/>
+                  </Border>
+
+                  <Border Grid.Column="2" CornerRadius="8" Padding="14,6" VerticalAlignment="Center"
+                          Background="{Binding StatusBrush}">
+                    <TextBlock Text="{Binding StatusText}" Foreground="White" FontSize="12" FontWeight="Medium"/>
+                  </Border>
+                </Grid>
+
+                <Border Height="1" Background="#1F2B2A33"/>
+
+                <!-- Властивості у два стовпці -->
+                <ItemsControl ItemsSource="{Binding Fields}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:InfoRow">
+                      <Grid ColumnDefinitions="170,*" Margin="0,4,12,4">
+                        <TextBlock Grid.Column="0" Classes="cellMuted" Text="{Binding Label}"/>
+                        <TextBlock Grid.Column="1" Classes="cell" Text="{Binding Value}"
+                                   TextTrimming="CharacterEllipsis"/>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Таблиця атрибутів S.M.A.R.T. (ATA) -->
+                <StackPanel Spacing="4" IsVisible="{Binding HasAttributes}">
+                  <Border Height="1" Background="#1F2B2A33" Margin="0,4"/>
+                  <TextBlock Classes="caption" Text="АТРИБУТИ S.M.A.R.T."/>
+                  <Grid ColumnDefinitions="50,*,80,80,80,140" Margin="12,6,12,0">
+                    <TextBlock Grid.Column="0" Classes="statLabel" Text="ID"/>
+                    <TextBlock Grid.Column="1" Classes="statLabel" Text="АТРИБУТ"/>
+                    <TextBlock Grid.Column="2" Classes="statLabel" Text="ЗНАЧ." HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="3" Classes="statLabel" Text="НАЙГІРШЕ" HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="4" Classes="statLabel" Text="ПОРІГ" HorizontalAlignment="Right"/>
+                    <TextBlock Grid.Column="5" Classes="statLabel" Text="RAW" HorizontalAlignment="Right"/>
+                  </Grid>
+                  <ItemsControl ItemsSource="{Binding Attributes}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:AttributeRow">
+                        <Border Classes="row" Padding="12,6">
+                          <Grid ColumnDefinitions="50,*,80,80,80,140">
+                            <TextBlock Grid.Column="0" Classes="cellMuted" Text="{Binding Id}"/>
+                            <TextBlock Grid.Column="1" Classes="cell" Text="{Binding Name}"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="2" Classes="cell" Text="{Binding Current}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="3" Classes="cellMuted" Text="{Binding Worst}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="4" Classes="cellMuted" Text="{Binding Threshold}" HorizontalAlignment="Right"/>
+                            <TextBlock Grid.Column="5" Classes="cell" Text="{Binding Raw}" HorizontalAlignment="Right"
+                                       TextTrimming="CharacterEllipsis"/>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <TextBlock Classes="subtitle" TextWrapping="Wrap" Text="{Binding Note}"
+                           IsVisible="{Binding HasNote}"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

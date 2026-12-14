@@ -1,0 +1,248 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SystemMonitor.App.ViewModels"
+        xmlns:views="using:SystemMonitor.App.Views"
+        x:Class="SystemMonitor.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="System Monitor"
+        Width="1000" Height="760" MinWidth="860" MinHeight="680"
+        FontFamily="Inter, SF Pro Display, Segoe UI, Helvetica Neue, sans-serif">
+
+  <Window.Background>
+    <ImageBrush Source="avares://SystemMonitor.App/Assets/background.jpg" Stretch="UniformToFill"/>
+  </Window.Background>
+
+  <!-- Кольори поля пошуку (перевизначення ресурсів Fluent) -->
+  <Window.Resources>
+    <SolidColorBrush x:Key="TextControlBackground" Color="#CCFFFFFF"/>
+    <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#E6FFFFFF"/>
+    <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="#E6DECF"/>
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#D6CBB8"/>
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#6A9FA0"/>
+    <SolidColorBrush x:Key="TextControlForeground" Color="#2B2A33"/>
+    <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#2B2A33"/>
+    <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#2B2A33"/>
+    <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#A19B90"/>
+  </Window.Resources>
+
+  <Window.Styles>
+    <!-- ===== Картки ===== -->
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#D9FCFAF5"/>
+      <Setter Property="BorderBrush" Value="#B3FFFFFF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="20"/>
+      <Setter Property="Padding" Value="24,22"/>
+      <Setter Property="BoxShadow" Value="0 10 32 0 #16403A30"/>
+    </Style>
+    <Style Selector="Border.footer">
+      <Setter Property="Padding" Value="20,12"/>
+      <Setter Property="CornerRadius" Value="14"/>
+    </Style>
+
+    <!-- ===== Типографіка ===== -->
+    <Style Selector="TextBlock.title">
+      <Setter Property="Foreground" Value="#2B2A33"/>
+      <Setter Property="FontSize" Value="26"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="TextBlock.subtitle">
+      <Setter Property="Foreground" Value="#8C867C"/>
+      <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="#8C867C"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="LetterSpacing" Value="1.2"/>
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="Foreground" Value="#2B2A33"/>
+      <Setter Property="FontSize" Value="46"/>
+      <Setter Property="FontWeight" Value="Light"/>
+    </Style>
+    <Style Selector="TextBlock.statLabel">
+      <Setter Property="Foreground" Value="#A19B90"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="LetterSpacing" Value="1"/>
+    </Style>
+    <Style Selector="TextBlock.statValue">
+      <Setter Property="Foreground" Value="#2B2A33"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="TextBlock.footerText">
+      <Setter Property="Foreground" Value="#6F6A61"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style Selector="TextBlock.cell">
+      <Setter Property="Foreground" Value="#2B2A33"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.cellMuted">
+      <Setter Property="Foreground" Value="#8C867C"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ===== Чіп ===== -->
+    <Style Selector="Border.chip">
+      <Setter Property="Background" Value="#F1EBE0"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.chip TextBlock">
+      <Setter Property="Foreground" Value="#5A5650"/>
+      <Setter Property="FontSize" Value="12"/>
+    </Style>
+
+    <!-- ===== Кнопки: закруглені квадрати ===== -->
+    <Style Selector="Button.btn">
+      <Setter Property="Background" Value="#B3FFFFFF"/>
+      <Setter Property="Foreground" Value="#5A5650"/>
+      <Setter Property="BorderBrush" Value="#CCE6DECF"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="18,10"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+    <Style Selector="Button.btn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F7FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#DDD2BF"/>
+      <Setter Property="Foreground" Value="#2B2A33"/>
+    </Style>
+    <Style Selector="Button.btn:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#F1EBE0"/>
+    </Style>
+    <Style Selector="Button.btn.active /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2B2A33"/>
+      <Setter Property="BorderBrush" Value="#2B2A33"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+    <Style Selector="Button.btn.active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#3D3B47"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- ===== Заголовки таблиці (клікабельні) ===== -->
+    <Style Selector="Button.th">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0,4"/>
+      <Setter Property="Foreground" Value="#8C867C"/>
+      <Setter Property="FontSize" Value="11"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    </Style>
+    <Style Selector="Button.th:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#2B2A33"/>
+    </Style>
+    <Style Selector="Button.th:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+    </Style>
+
+    <!-- ===== Рядок таблиці ===== -->
+    <Style Selector="Border.row">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12,9"/>
+    </Style>
+    <Style Selector="Border.row:pointerover">
+      <Setter Property="Background" Value="#80FFFFFF"/>
+    </Style>
+
+    <!-- ===== Смуга заповненості диска ===== -->
+    <Style Selector="ProgressBar.space">
+      <Setter Property="Height" Value="10"/>
+      <Setter Property="MinHeight" Value="10"/>
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="Foreground" Value="#6A9FA0"/>
+      <Setter Property="Background" Value="#1F2B2A33"/>
+    </Style>
+
+    <!-- ===== Індикатор стану ===== -->
+    <Style Selector="Ellipse.dot">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Fill" Value="#6FBF8E"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Ellipse.dot.paused">
+      <Setter Property="Fill" Value="#D2A24C"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="28" RowDefinitions="Auto,Auto,*,Auto">
+
+    <!-- ===== Шапка ===== -->
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <StackPanel Grid.Column="0" Spacing="2">
+        <TextBlock Classes="title" Text="System Monitor"/>
+        <TextBlock Classes="subtitle" Text="Моніторинг системних ресурсів в реальному часі"/>
+      </StackPanel>
+
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+        <Button Classes="btn" Classes.active="{Binding IsPaused}"
+                Content="{Binding PauseButtonText}" Command="{Binding TogglePauseCommand}"/>
+        <Button Classes="btn" Content="Експорт CSV" Command="{Binding ExportCommand}"/>
+        <Button Classes="btn" Classes.active="{Binding IsSettingsTab}" Content="Налаштування"
+                Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Settings}"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- ===== Навігація ===== -->
+    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Margin="0,22,0,20">
+      <Button Classes="btn" Classes.active="{Binding IsOverviewTab}" Content="Огляд"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Overview}"/>
+      <Button Classes="btn" Classes.active="{Binding IsDiskTab}" Content="Диск"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Disk}"/>
+      <Button Classes="btn" Classes.active="{Binding IsNetworkTab}" Content="Мережа"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Network}"/>
+      <Button Classes="btn" Classes.active="{Binding IsProcessesTab}" Content="Процеси"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Processes}"/>
+      <Button Classes="btn" Classes.active="{Binding IsTemperatureTab}" Content="Температура"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Temperature}"/>
+      <Button Classes="btn" Classes.active="{Binding IsBatteryTab}" Content="Батарея"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.Battery}"/>
+      <Button Classes="btn" Classes.active="{Binding IsDiskHealthTab}" Content="Стан дисків"
+              Command="{Binding ShowTabCommand}" CommandParameter="{x:Static vm:AppTab.DiskHealth}"/>
+    </StackPanel>
+
+    <!-- ===== Вміст вкладок (накладаються в одній комірці, видима лише активна) ===== -->
+    <Panel Grid.Row="2">
+      <views:OverviewView IsVisible="{Binding IsOverviewTab}" VerticalAlignment="Top"/>
+      <views:DiskView IsVisible="{Binding IsDiskTab}" VerticalAlignment="Top"/>
+      <views:NetworkView IsVisible="{Binding IsNetworkTab}" VerticalAlignment="Top"/>
+      <views:ProcessesView IsVisible="{Binding IsProcessesTab}"/>
+      <views:TemperatureView IsVisible="{Binding IsTemperatureTab}" VerticalAlignment="Top"/>
+      <views:BatteryView IsVisible="{Binding IsBatteryTab}" VerticalAlignment="Top"/>
+      <views:DiskHealthView IsVisible="{Binding IsDiskHealthTab}"/>
+      <views:SettingsView IsVisible="{Binding IsSettingsTab}" VerticalAlignment="Top"/>
+    </Panel>
+
+    <!-- ===== Рядок стану ===== -->
+    <Border Grid.Row="3" Classes="card footer" Margin="0,20,0,0">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+          <Ellipse Classes="dot" Classes.paused="{Binding IsPaused}"/>
+          <TextBlock Classes="footerText" Text="{Binding StatusText}" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <TextBlock Grid.Column="1" Classes="footerText" Text="{Binding StatusMessage}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" Margin="16,0"/>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="18">
+          <TextBlock Classes="footerText" Text="{Binding SystemInfo}"/>
+          <TextBlock Classes="footerText" Text="{Binding LastUpdate, StringFormat='Оновлено {0}'}"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+  </Grid>
+</Window>
